@@ -17,8 +17,9 @@ repository layout, the skeleton of this report, and this draft of the results an
 - I built the benchmark on my laptop with CLion's bundled MinGW (gcc 15.2.0) and checked the self-test: all 16 checks
   passed (`data/env/selftest.txt`).
 - I captured the environment, ran the full `quick` profile on my own laptop, and generated the plots.
-- `<<ADD at least one hand check you did from docs/STUDENT_CHECKLIST.md, e.g. Task Manager check that a pinned thread
-  uses only CPU 2, or the L1-latency-in-cycles calculation in Section 4>>`
+- I checked the pinning myself. While running a1bench.exe pair --kind alu --cpus 2 --ms 10000, I watched the per-CPU 
+- graphs in Windows Resource Monitor. CPU 2 went to about 100% for the 10 seconds while CPUs 0, 1 and 3 stayed at their 
+- normal background level. I repeated it and got the same result.
 - I read each results section, checked the numbers against `data/processed/tables.md`, and corrected the wording where
   it did not match what I understood or what the data showed.
 
