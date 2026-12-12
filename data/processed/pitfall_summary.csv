@@ -1,0 +1,13 @@
+level,antagonist,design,median_ns,slowdown,frac_samples_same_core
+L1,alu,naive-unpinned,1.2263,0.9800207783904739,0.437
+L1,alu,pinned-sibling,1.2298,0.9993499106127093,1.0
+L1,alu,pinned-other,1.2292,0.9988623435722414,0.0
+L1,cache,naive-unpinned,1.2786,1.0218173099976025,0.409
+L1,cache,pinned-sibling,1.3153,1.0688282138794085,1.0
+L1,cache,pinned-other,1.2242,0.994799284901674,0.0
+L2,alu,naive-unpinned,3.6839,0.99599859410063,0.485
+L2,alu,pinned-sibling,3.6534,0.9924750753850752,1.0
+L2,alu,pinned-other,3.7047,1.0064111271087446,0.0
+L2,cache,naive-unpinned,3.7067,1.0021629221077677,0.321
+L2,cache,pinned-sibling,3.7328,1.0140447148950043,1.0
+L2,cache,pinned-other,3.7016,1.005568987530901,0.0

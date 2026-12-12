@@ -1,0 +1,176 @@
+﻿Captured: 2026-12-11T19:35:23
+
+===== Computer =====
+
+
+Manufacturer              : HP
+Model                     : HP Laptop 17z-cp000
+TotalPhysicalMemory       : 10607218688
+NumberOfProcessors        : 1
+NumberOfLogicalProcessors : 4
+
+
+
+
+
+===== CPU (cores vs logical processors = SMT on/off) =====
+
+
+Name                          : AMD Athlon Gold 3150U with Radeon Graphics  
+                                   
+NumberOfCores                 : 2
+NumberOfLogicalProcessors     : 4
+MaxClockSpeed                 : 2400
+CurrentClockSpeed             : 2400
+L2CacheSize                   : 1024
+L3CacheSize                   : 4096
+VirtualizationFirmwareEnabled : True
+
+
+
+
+
+===== Caches (Win32_CacheMemory, KB) =====
+
+Purpose    Level InstalledSize Associativity
+-------    ----- ------------- -------------
+L1 - Cache     3           192             7
+L2 - Cache     4          1024             7
+L3 - Cache     5          4096             8
+
+
+
+
+===== Memory modules =====
+
+Manufacturer        Capacity Speed ConfiguredClockSpeed
+------------        -------- ----- --------------------
+Hynix             4294967296  3200                 2400
+A-DATA Technology 8589934592  3200                 2400
+
+
+
+
+===== OS =====
+
+
+Caption            : Microsoft Windows 11 Home
+Version            : 10.0.22631
+BuildNumber        : 22631
+OSArchitecture     : 64-bit
+FreePhysicalMemory : 2603056
+
+
+
+
+
+===== Power plan =====
+Power Scheme GUID: 48684d4a-8524-4093-8a63-ea7132b79c1c  (HP Recommended)
+
+
+===== Power source (BatteryStatus 2 = on AC) =====
+
+
+Name                     : Primary
+BatteryStatus            : 2
+EstimatedChargeRemaining : 61
+
+
+
+
+
+===== Processor performance policy (min/max state, boost) for the active plan =====
+Power Scheme GUID: 48684d4a-8524-4093-8a63-ea7132b79c1c  (HP Recommended)
+  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management)
+    GUID Alias: SUB_PROCESSOR
+    Power Setting GUID: 893dee8e-2bef-41e0-89c6-b55d0929964c  (Minimum processor state)
+      GUID Alias: PROCTHROTTLEMIN
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+      Possible Settings increment: 0x00000001
+      Possible Settings units: %
+    Current AC Power Setting Index: 0x00000005
+    Current DC Power Setting Index: 0x00000005
+
+    Power Setting GUID: bc5038f7-23e0-4960-96da-33abaf5935ec  (Maximum processor state)
+      GUID Alias: PROCTHROTTLEMAX
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+      Possible Settings increment: 0x00000001
+      Possible Settings units: %
+    Current AC Power Setting Index: 0x00000064
+    Current DC Power Setting Index: 0x00000064
+
+
+
+===== VBS / Core isolation (adds a hypervisor under Windows) =====
+
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesRunning           : {0}
+
+
+
+
+
+===== Hyper-V / WSL present? =====
+
+
+HypervisorPresent : True
+
+
+
+
+
+===== Free disk space =====
+
+DriveLetter FileSystem         Size SizeRemaining
+----------- ----------         ---- -------------
+          C NTFS       126704676864    9269510144
+
+
+
+
+===== Busiest processes at capture time =====
+
+Name                     CPU WorkingSet
+----                     --- ----------
+chrome            168.234375  900571136
+claude            129.921875  686866432
+chrome             107.46875  653627392
+chrome               65.9375  284659712
+explorer            58.65625  369074176
+chrome             54.203125  137687040
+claude             47.921875  290775040
+claude              26.53125  170213376
+chrome             24.734375   65884160
+claude             22.203125   73961472
+EpicGamesLauncher     13.625   73842688
+chrome             11.828125  284078080
+sihost              7.609375   36782080
+SearchHost          7.015625  105480192
+chrome               6.78125  100524032
+
+
+
+
+===== Python =====
+Python 3.12.10
+
+
+===== Compiler =====
+C:\Program Files\JetBrains\CLion 2026.2.3\bin\mingw\bin\gcc.exe
+gcc.exe (GCC) 15.2.0
+flags: -O2 -march=native -Wall -Wextra -static
+
+
+===== a1bench topology =====
+ncpu,4
+l1d,32768
+l2,524288
+l3,4194304
+cpu,0,core,0,sibling,1
+cpu,1,core,0,sibling,0
+cpu,2,core,1,sibling,3
+cpu,3,core,1,sibling,2
+

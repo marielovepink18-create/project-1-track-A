@@ -1,0 +1,50 @@
+{
+  "profile": "quick",
+  "reps": 3,
+  "ms": 1000,
+  "seed": 4320,
+  "started": "2026-12-11 19:45:39",
+  "host": "Mei-chan",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.10",
+  "topology": {
+    "cpus": {
+      "0": {
+        "core": 0,
+        "sibling": 1
+      },
+      "1": {
+        "core": 0,
+        "sibling": 0
+      },
+      "2": {
+        "core": 1,
+        "sibling": 3
+      },
+      "3": {
+        "core": 1,
+        "sibling": 2
+      }
+    },
+    "ncpu": 4,
+    "l1d": 32768,
+    "l2": 524288,
+    "l3": 4194304
+  },
+  "plan": {
+    "victim": 2,
+    "sibling": 3,
+    "other": 0,
+    "levels": {
+      "L1": 16384,
+      "L2": 262144,
+      "L3": 2097152,
+      "DRAM": 67108864
+    },
+    "cache_ant": 524288,
+    "llc_ant": 3145728,
+    "mem_ant": 268435456
+  },
+  "stages": "ws,affinity,smt,smtpair,pitfall",
+  "finished": "2026-12-11 19:51:32"
+}

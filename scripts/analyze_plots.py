@@ -171,8 +171,8 @@ if sm:
             hi = [sd.get((l, ant, pl), (0, y, y))[2] - y for l, y in zip(LV, ys)]
             ax.bar(xs, ys, width=0.36, color=C[i], label={"sibling": "antagonist on SMT sibling", "other": "antagonist on other core"}[pl],
                    yerr=[lo, hi], error_kw=dict(ecolor=INK2, lw=1, capsize=2))
-            for x, y in zip(xs, ys):
-                if y == y: ax.text(x, y + 0.02, f"{y:.2f}", ha="center", va="bottom", fontsize=7, color=INK)
+            for x, y in zip(xs, ys):  # label only effects outside +-5%, so labels don't collide
+                if y == y and abs(y - 1) >= 0.05: ax.text(x, y + 0.05, f"{y:.2f}x", ha="center", va="bottom", fontsize=7, color=INK)
         ax.axhline(1, color=INK2, lw=1)
         ax.set_xticks(range(len(LV))); ax.set_xticklabels([f"victim in\n{l}" for l in LV], fontsize=8)
         ax.set_title(ANTL[ant], fontsize=9); ax.grid(axis="x", visible=False)
@@ -201,6 +201,23 @@ if sm:
     # antagonist throughput (does the antagonist suffer too?)
     ar = agg([r for r in sm if r["ant"] != "none"], key, "ant_rate")
     write_csv("smt_antagonist_rate.csv", ["level", "antagonist", "placement", "ant_rate_median"], [[*k, v[0]] for k, v in sorted(ar.items())])
+    # Fig. 7: how fast does the ANTAGONIST run on the sibling, relative to on the other core?
+    if len(places) == 2:
+        fig, ax = plt.subplots(figsize=(7.5, 4))
+        for i, ant in enumerate(ants):
+            xs = [j + (i - (len(ants) - 1) / 2) * 0.2 for j in range(len(LV))]
+            ys = [ar[(l, ant, "sibling")][0] / ar[(l, ant, "other")][0] if (l, ant, "sibling") in ar and (l, ant, "other") in ar else float("nan") for l in LV]
+            ax.bar(xs, ys, width=0.18, color=C[i], label=ANTL[ant])
+            for x, y in zip(xs, ys):
+                if y == y: ax.text(x, y * 1.08, f"{y:.2f}", ha="center", va="bottom", fontsize=6.5)
+        ax.set_yscale("log"); ax.axhline(1, color=INK2, lw=1)
+        ax.set_xticks(range(len(LV))); ax.set_xticklabels([f"victim in {l}" for l in LV], fontsize=8)
+        ax.set_ylabel("Antagonist throughput: on sibling / on other core (log)"); ax.grid(axis="x", visible=False)
+        ax.legend(frameon=False, fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1))
+        ax.set_title("Fig. 7  The antagonist itself is throttled when it shares a core with the victim", fontsize=10)
+        save(fig, "07_antagonist_throughput.png")
+        tables.append("\n## Table 6. Antagonist throughput, sibling / other core\n\n| Victim | Antagonist | ratio |\n|---|---|---|")
+        tables += [f"| {l} | {a} | {ar[(l, a, 'sibling')][0] / ar[(l, a, 'other')][0]:.3f} |" for l in LV for a in ants if (l, a, "sibling") in ar and (l, a, "other") in ar]
 
 # ---------------------------------------------------------------- 5. SMT throughput
 sp = load("smtpair")

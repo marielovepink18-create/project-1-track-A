@@ -1,0 +1,3 @@
+﻿C:\Program Files\JetBrains\CLion 2026.2.3\bin\mingw\bin\gcc.exe
+gcc.exe (GCC) 15.2.0
+flags: -O2 -march=native -Wall -Wextra -static

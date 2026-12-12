@@ -15,12 +15,22 @@ and `plots/`.
 
 ## What I actually ran (my results)
 
-> Fill in after running (see `data/env/notes.md`).
-
-- **Machine:** `<<model, CPU, cores/threads, caches, RAM; Windows version>>`. Details in `data/env/`.
-- **Profile:** `quick` (3 repetitions per configuration, 1 s measured per run, 2 ms latency samples).
-- **Commands:** listed below and in `data/env/notes.md`.
-- **Environment:** `<<plugged in? power mode? background apps closed?>>`
+- **Machine:** HP Laptop 17z-cp000, AMD Athlon Gold 3150U (2 cores / 4 threads, SMT on; L1d 32 KiB, L2 512 KiB per core,
+  L3 4 MiB shared), about 10 GB DDR4-2400, Windows 11 Home build 22631 (VBS on). Details in `data/env/`.
+- **Compiler:** CLion 2026.2.3 bundled MinGW gcc 15.2.0, `-O2 -march=native -static`. Self-test: 16/16 PASS.
+- **Profile:** `quick` (3 repetitions per configuration, 1 s measured per run), 12/11/2026 19:45-19:51, all 5 stages, no failures.
+- **CPU roles:** victim CPU 2, SMT sibling CPU 3, other core CPU 0.
+- **Environment:** on AC power, HP Recommended power plan; Chrome and the Claude app were open.
+- **Commands (PowerShell, in the repo folder):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+  powershell -ExecutionPolicy Bypass -File scripts\capture_env.ps1
+  python scripts\run_experiments.py --profile quick
+  python -X utf8 scripts\analyze_plots.py
+  ```
+- **Headline results:** see `REPORT.md`. Pinning gave the same median latency but a 3-4x worse p99 on an idle laptop.
+  An antagonist on the *other core* slowed an L3-resident victim 7.7-12x, while the same antagonist on the SMT sibling did
+  not slow it at all. A second hardware thread adds 48-64 % throughput, except for memory streaming (12 %).
 
 ## One-time setup (Windows)
 
@@ -68,6 +78,7 @@ configurations are skipped.
 | `HYPOTHESES.md` | my pre-experiment predictions |
 | `REPORT.md` | the report, including the AI-use note |
 | `docs/STUDENT_CHECKLIST.md` | what to validate by hand |
+| `docs/PLAIN_SUMMARY.md` | plain-language explanation of the results |
 
 ## Method summary (details in REPORT.md)
 
